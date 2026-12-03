@@ -1,0 +1,10 @@
+id = "alchemi"
+name = "NVIDIA ALCHEMI Zarr"
+summary = "Opens NVIDIA ALCHEMI Toolkit (nvalchemi) Zarr trajectories and datasets: load(\"run.zarr\", systems=S, system=k)"
+kinds = ["reader"]
+source = "pip:git+https://github.com/frssp/ewald-plugins@636ed21af8d1cb77149b65db3ceb8fad64b53dce#subdirectory=packages/ewald-alchemi"
+version = "0.1.0"
+requires_ewald = ">=0.1"
+author = "frssp"
+homepage = "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-alchemi"
+description = "Reads the Zarr stores nvalchemi writes: trajectories a SnapshotHook records into a ZarrData sink during batched GPU dynamics, and AtomicDataZarrWriter datasets. Every sample opens as a frame; systems=S, system=k picks system k of a batch of S recorded together. Forces, velocities, masses and charges become particle properties, energies attributes; deleted samples and atoms are skipped. Needs zarr 3 only (no nvalchemi or PyTorch). Read-only."
