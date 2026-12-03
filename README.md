@@ -20,6 +20,7 @@ release is and checks that it loads.
 | [ewald-plumed](packages/ewald-plumed) | `plumed` | `Plumed`, `LoadColvar`, `FreeEnergySurface`, two Claude tools |
 | [ewald-aiida](packages/ewald-aiida) | `aiida` | `load("aiida:1234")`: AiiDA structures, trajectories, bands, workflows and aiida-phonopy results by PK/UUID, local or over SSH (read-only) |
 | [ewald-mp](packages/ewald-mp) | `mp` | `load("mp:mp-149/bands")`: Materials Project structures, band structures, DOS, charge densities and relaxation trajectories with your API key (kept in the keychain); nothing else to install (mp-api optional, for `/relax`); `search("Li-P-S", is_stable=True)`, a side bar |
+| [ewald-alchemi](packages/ewald-alchemi) | `alchemi` | `load("run.zarr", systems=S, system=k)`: NVIDIA ALCHEMI Toolkit (nvalchemi) Zarr trajectories and datasets, with zarr only (no torch) |
 
 A release points the entry's `source` at a commit (or a tag `ewald-<name>-vX.Y.Z`) with
 `#subdirectory=packages/ewald-<name>`, and bumps `version` in the entry, `pyproject.toml` and
@@ -27,7 +28,7 @@ A release points the entry's `source` at a commit (or a tag `ewald-<name>-vX.Y.Z
 
 Moved into EWALD's core: OPTIMADE (`packages/ewald-optimade` 0.2 only re-exports `ewald.optimade`)
 and the `.npz` trajectory reader example (EWALD reads `.npz` built in), both on 2026-10-28. Their tests run against an installed EWALD:
-`pip install -e packages/ewald-phonopy && pytest packages/ewald-phonopy/tests`.
+`pip install -e packages/ewald-phonopy && pytest packages/ewald-phonopy/tests` (likewise ewald-alchemi).
 
 ## Adding a plugin
 

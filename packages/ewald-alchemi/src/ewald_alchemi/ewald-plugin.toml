@@ -1,0 +1,7 @@
+id = "alchemi"
+display-name = "NVIDIA ALCHEMI Zarr"
+version = "0.1.0"
+publisher = "frssp"
+description = "Opens the Zarr stores NVIDIA ALCHEMI Toolkit (nvalchemi) writes: ZarrData trajectories from SnapshotHook and AtomicDataZarrWriter datasets, load(\"run.zarr\", systems=S, system=k)."
+requires-ewald = ">=0.1"
+plugin-api = 1
