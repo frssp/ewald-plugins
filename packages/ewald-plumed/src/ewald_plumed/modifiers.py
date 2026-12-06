@@ -14,7 +14,12 @@ import numpy as np
 
 from . import plumed as _plumed
 from ewald.modifiers.trajectory import _TrajectoryModifier
+from ewald import pipeline as _pipeline
 from ewald.pipeline import Modifier
+
+#: whether ewald's frame cache keys a step by the files its settings name (ewald 0.2.1 on);
+#: before that, reusing LoadColvar's output would keep the values of a COLVAR rewritten since
+_CACHE_FILES = bool(getattr(_pipeline, "KEYS_STAMP_FILES", False))
 
 TEMPLATE = """# PLUMED input: one action per line, distances in nm, atoms numbered from 1
 d: DISTANCE ATOMS=1,2
@@ -130,6 +135,9 @@ class LoadColvar(Modifier):
     """
 
     category = "Collective variables (PLUMED)"
+    # the output depends only on the settings, the frame and the file named, so the pipeline may
+    # reuse it where its cache keys stamp that file (ewald 0.2.1 on): a changed COLVAR is read again
+    cacheable = _CACHE_FILES
 
     def __init__(self, file: str = "COLVAR", align: str = "index", stride: int = 1, offset: int = 0,
                  time_per_frame: float = 1.0, md_timestep: float = 0.0):
@@ -191,6 +199,7 @@ class FreeEnergySurface(Modifier):
     """
 
     category = "Collective variables (PLUMED)"
+    cacheable = _CACHE_FILES   # settings, frame and the HILLS file named, as LoadColvar
 
     def __init__(self, hills: str = "HILLS", bins: int = 100, ranges=None, use_plumed: bool = False,
                  up_to_frame: bool = False, time_per_frame: float = 1.0):

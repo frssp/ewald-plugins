@@ -67,3 +67,42 @@ def test_fes_box_selects_frames_through_colvar(tmp_path):
     np.testing.assert_array_equal(linking.frame_rows(pipe, d, "colvar"), [0, 2, 4])
     assert linking.frames_in_box(pipe, d, L, 0, 0.3, 0, 0.3) == [0]
     assert linking.frames_in_box(pipe, d, L, 0.4, 1, 0.4, 1) == [1, 2]
+
+
+def test_set_constants_are_read_without_eval():
+    """``#! SET`` values such as ``pi/2`` go through a small arithmetic parser: a file cannot
+    run code through them (it used ``eval`` with no builtins before)."""
+    from ewald_plumed.plumed import _const
+
+    assert _const("-pi") == pytest.approx(-np.pi) and _const("2*pi") == pytest.approx(2 * np.pi)
+    assert _const("pi/2") == pytest.approx(np.pi / 2) and _const("-(pi - 1) * 2") == pytest.approx(-2 * (np.pi - 1))
+    assert _const(" 1.5e-3 ") == 1.5e-3 and _const("PI") == pytest.approx(np.pi)
+    for bad in ("__import__('os')", "().__class__", "pi**1000**1000", "[1]", "e", "'1'", "1 if 1 else 2", ""):
+        with pytest.raises(ValueError):
+            _const(bad)
+
+
+def test_colvar_and_fes_steps_may_be_reused_and_notice_a_changed_file(tmp_path):
+    """LoadColvar and FreeEnergySurface are cacheable: a second compute reuses their output, and
+    a rewritten file (another size or time) is read again."""
+    import os
+
+    from ewald.pipeline import _modifier_key
+    from ewald_plumed.modifiers import FreeEnergySurface, Plumed
+
+    from ewald import pipeline
+
+    if not getattr(pipeline, "KEYS_STAMP_FILES", False):
+        assert _modifier_key(LoadColvar()) is None   # an older ewald: never reused
+        pytest.skip("ewald before 0.2.1 does not stamp the files a step names")
+    colvar = tmp_path / "COLVAR"
+    colvar.write_text("#! FIELDS time d\n0 1.0\n1 2.0\n", encoding="utf-8", newline="\n")
+    step = LoadColvar(str(colvar))
+    assert _modifier_key(step) is not None and _modifier_key(FreeEnergySurface()) is not None
+    assert _modifier_key(Plumed()) is None   # its input may INCLUDE files the pipeline cannot stamp
+    frames = [DataCollection.from_ase(bulk("Cu", "fcc", a=3.6)) for _ in range(2)]
+    pipe = Pipeline(StaticSource(frames), [step])
+    assert pipe.compute(1).attributes["Colvar.d"] == 2.0
+    colvar.write_text("#! FIELDS time d\n0 1.0\n1 7.25\n", encoding="utf-8", newline="\n")
+    os.utime(colvar, ns=(colvar.stat().st_atime_ns, colvar.stat().st_mtime_ns + 10**9))
+    assert pipe.compute(1).attributes["Colvar.d"] == 7.25
