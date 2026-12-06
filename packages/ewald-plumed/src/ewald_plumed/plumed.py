@@ -24,6 +24,8 @@ build point it at ``<prefix>/lib/libplumedKernel.so``), or pass ``kernel=``.
 """
 from __future__ import annotations
 
+import ast
+import operator
 import os
 import re
 import shutil
@@ -568,13 +570,39 @@ def _num(s) -> float:
         return {"pi": np.pi, "-pi": -np.pi}.get(s.lower(), np.nan)
 
 
+_ARITHMETIC = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
+               ast.UAdd: operator.pos, ast.USub: operator.neg}
+
+
 def _const(s: str) -> float:
-    """A ``#! SET`` value: a number or an expression in pi such as ``-pi`` or ``2*pi``."""
+    """A ``#! SET`` value: a number or an expression in pi such as ``-pi``, ``2*pi`` or ``pi/2``.
+
+    Read with a small arithmetic parser (numbers, ``pi``, ``+ - * /`` and parentheses), never
+    ``eval``: the text comes from a file that may not be the user's own."""
     s = s.strip()
     try:
         return float(s)
     except ValueError:
-        return float(eval(s, {"__builtins__": {}}, {"pi": np.pi}))   # noqa: S307 - only names "pi"
+        pass
+    try:
+        tree = ast.parse(s, mode="eval")
+    except SyntaxError:
+        raise ValueError(f"not a number or an expression in pi: {s!r}") from None
+
+    def value(node) -> float:
+        if isinstance(node, ast.Expression):
+            return value(node.body)
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return float(node.value)
+        if isinstance(node, ast.Name) and node.id.lower() == "pi":
+            return float(np.pi)
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _ARITHMETIC:
+            return _ARITHMETIC[type(node.op)](value(node.operand))
+        if isinstance(node, ast.BinOp) and type(node.op) in _ARITHMETIC:
+            return _ARITHMETIC[type(node.op)](value(node.left), value(node.right))
+        raise ValueError(f"not a number or an expression in pi: {s!r}")
+
+    return value(tree)
 
 
 class Hills:

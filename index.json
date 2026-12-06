@@ -128,8 +128,8 @@
     "modifier",
     "tool"
    ],
-   "source": "pip:git+https://github.com/frssp/ewald-plugins@cf8394a644a3426fa3f2ad4558ebdca5baf3517a#subdirectory=packages/ewald-plumed",
-   "version": "0.1.3",
+   "source": "pip:git+https://github.com/frssp/ewald-plugins@c6ba2d72353a01335c7ffdf1e5b1427e2c75a9a9#subdirectory=packages/ewald-plumed",
+   "version": "0.1.4",
    "requires_ewald": ">=0.1",
    "author": "frssp",
    "homepage": "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-plumed",
