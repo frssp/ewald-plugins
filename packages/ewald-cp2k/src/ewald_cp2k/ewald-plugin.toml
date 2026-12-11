@@ -1,0 +1,7 @@
+id = "cp2k"
+display-name = "CP2K"
+version = "0.1.0"
+publisher = "frssp"
+description = "CP2K in EWALD: run parameters from the input (RUN_TYPE, ENSEMBLE, TIMESTEP, TEMPERATURE), the .ener file joined to -pos-1.xyz frames, SCF and finish checks, run folders in the Workflows side bar"
+requires-ewald = ">=0.2"
+plugin-api = 1

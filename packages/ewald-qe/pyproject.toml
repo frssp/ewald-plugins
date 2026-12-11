@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ewald-qe"
+version = "0.1.0"
+description = "Quantum ESPRESSO (pw.x) in EWALD: run parameters from the pw.x input, energies per ionic step, SCF and finish checks, run folders in the Workflows side bar"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["ewald>=0.2"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.entry-points."ewald.plugins"]
+qe = "ewald_qe"
+
+[project.entry-points."ewald.codes"]
+qe = "ewald_qe:quantum_espresso"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ewald_qe = ["ewald-plugin.toml"]

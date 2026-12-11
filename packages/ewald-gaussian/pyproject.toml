@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ewald-gaussian"
+version = "0.1.0"
+description = "Gaussian in EWALD: route section as run info (opt, freq, MD), SCF energies and forces per optimization step, termination, convergence and imaginary-frequency checks, run folders in the Workflows side bar"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["ewald>=0.2"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.entry-points."ewald.plugins"]
+gaussian = "ewald_gaussian"
+
+[project.entry-points."ewald.codes"]
+gaussian = "ewald_gaussian:gaussian"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ewald_gaussian = ["ewald-plugin.toml"]

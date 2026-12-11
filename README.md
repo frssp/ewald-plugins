@@ -20,6 +20,10 @@ release is and checks that it loads.
 | [ewald-plumed](packages/ewald-plumed) | `plumed` | `Plumed`, `LoadColvar`, `FreeEnergySurface`, two Claude tools |
 | [ewald-aiida](packages/ewald-aiida) | `aiida` | `load("aiida:1234")`: AiiDA structures, trajectories, bands, workflows and aiida-phonopy results by PK/UUID, local or over SSH (read-only) |
 | [ewald-mp](packages/ewald-mp) | `mp` | `load("mp:mp-149/bands")`: Materials Project structures, band structures, DOS, charge densities and relaxation trajectories with your API key (kept in the keychain); nothing else to install (mp-api optional, for `/relax`); `search("Li-P-S", is_stable=True)`, a side bar |
+| [ewald-qe](packages/ewald-qe) | `qe` | Quantum ESPRESSO (pw.x) as a simulation code: run info from the pw.x input, energies per ionic step (`load_table`), SCF and finish checks, run folders in the Workflows side bar |
+| [ewald-cp2k](packages/ewald-cp2k) | `cp2k` | CP2K as a simulation code: run info from the input, the `.ener` file joined to `-pos-1.xyz` frames, SCF and abort checks, run folders |
+| [ewald-gpaw](packages/ewald-gpaw) | `gpaw` | GPAW as a simulation code: mode, XC and k-points from the text output, energies and forces per step, convergence and finish checks, run folders |
+| [ewald-gaussian](packages/ewald-gaussian) | `gaussian` | Gaussian as a simulation code: the route section as run info, SCF energies per optimization step, termination, convergence and imaginary-frequency checks, run folders |
 | [ewald-alchemi](packages/ewald-alchemi) | `alchemi` | `load("run.zarr", systems=S, system=k)`: NVIDIA ALCHEMI Toolkit (nvalchemi) Zarr trajectories and datasets, with zarr only (no torch) |
 
 A release points the entry's `source` at a commit (or a tag `ewald-<name>-vX.Y.Z`) with

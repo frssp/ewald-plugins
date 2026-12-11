@@ -44,6 +44,20 @@
    "sha256": "90be9aa6bf376254a4ac0710c86d45a65ae2c743b37a7d6cdca3c8f9d77b322e"
   },
   {
+   "id": "cp2k",
+   "name": "CP2K",
+   "summary": "CP2K as a simulation code: run info from the input, the .ener file joined to -pos-1.xyz frames, SCF and finish checks, run folders in the Workflows side bar",
+   "kinds": [
+    "simulation_code"
+   ],
+   "source": "pip:git+https://github.com/frssp/ewald-plugins@4a0af41e249e30a6e0e299239323bba492661c91#subdirectory=packages/ewald-cp2k",
+   "version": "0.1.0",
+   "requires_ewald": ">=0.2",
+   "author": "frssp",
+   "homepage": "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-cp2k",
+   "description": "Adds CP2K to Preferences > Codes next to VASP and LAMMPS. -pos-1.xyz, .ener, .cell and restart files are known by name, inputs and outputs by content; run_info reads RUN_TYPE, the MD ensemble, steps, time step, temperature, thermostat and trajectory stride (with @SET variables); load(\"h2o-pos-1.xyz\", thermo=\"auto\") joins h2o-1.ener to the frames by MD step (energies in eV); check_run reports SCF run NOT converged, [ABORT] and runs without PROGRAM ENDED AT; a folder with a CP2K run is a Workflows step. Nothing else to install."
+  },
+  {
    "id": "figure_extras",
    "name": "Figure extras",
    "summary": "A charge-difference color map, the Group style theme and an inset g(r) overlay",
@@ -58,6 +72,34 @@
    "author": "frssp",
    "homepage": "https://github.com/frssp/ewald-plugins/tree/main/examples",
    "sha256": "c9aabff583fb1e2ec3ead4b5d85219ac9eff52822e1c1b4286e8e07d898c0012"
+  },
+  {
+   "id": "gaussian",
+   "name": "Gaussian",
+   "summary": "Gaussian as a simulation code: route section as run info, SCF energies and forces per optimization step, termination, convergence and imaginary-frequency checks, run folders in the Workflows side bar",
+   "kinds": [
+    "simulation_code"
+   ],
+   "source": "pip:git+https://github.com/frssp/ewald-plugins@4a0af41e249e30a6e0e299239323bba492661c91#subdirectory=packages/ewald-gaussian",
+   "version": "0.1.0",
+   "requires_ewald": ">=0.2",
+   "author": "frssp",
+   "homepage": "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-gaussian",
+   "description": "Adds Gaussian to Preferences > Codes next to VASP and LAMMPS. Inputs (.gjf, .com) and checkpoints are known by name, outputs (.log, .out) by their banner; run_info reads the route section (method, basis, opt, freq, IRC, ADMP/BOMD); check_run reports Error termination, jobs without Normal termination, optimizations that did not converge and imaginary frequencies; load_table(\"opt.log\") gives the SCF energy and force criteria of every optimization step. ASE reads the structures. Nothing else to install."
+  },
+  {
+   "id": "gpaw",
+   "name": "GPAW",
+   "summary": "GPAW as a simulation code: mode, XC and k-points from the text output, energies and forces per step, convergence and finish checks, run folders in the Workflows side bar",
+   "kinds": [
+    "simulation_code"
+   ],
+   "source": "pip:git+https://github.com/frssp/ewald-plugins@4a0af41e249e30a6e0e299239323bba492661c91#subdirectory=packages/ewald-gpaw",
+   "version": "0.1.0",
+   "requires_ewald": ">=0.2",
+   "author": "frssp",
+   "homepage": "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-gpaw",
+   "description": "Adds GPAW to Preferences > Codes next to VASP and LAMMPS. GPAW text outputs are known by their banner (any name), .gpw files by name; run_info reads version, mode, cutoff, XC, k-points and spin, and tells relaxations from single points (and MD when an ASE MD log sits next to it); check_run reports Did not converge and runs without the timing table; load_table(\"relax.txt\") gives the energy and largest force of every ionic step. Nothing else to install (no GPAW needed to read)."
   },
   {
    "id": "local_composition",
@@ -134,6 +176,20 @@
    "author": "frssp",
    "homepage": "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-plumed",
    "description": "Plumed runs a plumed.dat over the trajectory through PLUMED's MD-engine interface (values match plumed driver); LoadColvar aligns an existing COLVAR with the frames; FreeEnergySurface sums a HILLS file as plumed sum_hills does. Adds the Claude tools compute_plumed_cvs and read_plumed_output. Plumed needs the PLUMED library and its Python binding (conda install -c conda-forge plumed py-plumed); the rest works without. Was part of EWALD before 2026-10-19."
+  },
+  {
+   "id": "qe",
+   "name": "Quantum ESPRESSO",
+   "summary": "Quantum ESPRESSO (pw.x) as a simulation code: run info from the pw.x input, energies per ionic step, SCF and finish checks, run folders in the Workflows side bar",
+   "kinds": [
+    "simulation_code"
+   ],
+   "source": "pip:git+https://github.com/frssp/ewald-plugins@4a0af41e249e30a6e0e299239323bba492661c91#subdirectory=packages/ewald-qe",
+   "version": "0.1.0",
+   "requires_ewald": ">=0.2",
+   "author": "frssp",
+   "homepage": "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-qe",
+   "description": "Adds pw.x to Preferences > Codes next to VASP and LAMMPS. pw.x outputs are known by name (*.pwo, pw.out) or by their PWSCF banner; run_info reads the input next to them (calculation, dt in Rydberg a.u., nstep, thermostat, tempw, k-points); check_run reports unconverged SCF, pw.x error blocks and runs without JOB DONE.; a folder with a pw.x output is a Workflows step with its energy and state; load_table(\"md.out\") gives the energy, temperature and time of every ionic step. ASE reads the structures. Nothing else to install."
   },
   {
    "id": "simagent",

@@ -34,7 +34,7 @@ _RAW = re.compile(r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/([\w.\
 _PLURAL = {"modifier": "modifiers", "reader": "readers", "writer": "writers", "visual": "visuals",
            "overlay": "overlays", "colormap": "colormaps", "theme": "themes", "tool": "tools", "ui_theme": "ui_themes",
            "ai_provider": "ai_providers", "settings_page": "settings_pages", "panel": "panels",
-           "workflow_source": "workflows"}
+           "workflow_source": "workflows", "simulation_code": "codes"}
 
 
 def fetch(url: str, local: dict) -> bytes:
