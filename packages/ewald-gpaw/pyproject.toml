@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ewald-gpaw"
+version = "0.1.0"
+description = "GPAW in EWALD: text outputs known by their banner, mode, XC and k-points as run info, energies per step, convergence and finish checks, run folders in the Workflows side bar"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["ewald>=0.2"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.entry-points."ewald.plugins"]
+gpaw = "ewald_gpaw"
+
+[project.entry-points."ewald.codes"]
+gpaw = "ewald_gpaw:gpaw"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ewald_gpaw = ["ewald-plugin.toml"]

@@ -1,0 +1,7 @@
+id = "qe"
+display-name = "Quantum ESPRESSO"
+version = "0.1.0"
+publisher = "frssp"
+description = "Quantum ESPRESSO (pw.x) in EWALD: run parameters from the pw.x input, energies per ionic step, SCF and finish checks, run folders in the Workflows side bar"
+requires-ewald = ">=0.2"
+plugin-api = 1

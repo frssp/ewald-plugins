@@ -1,0 +1,7 @@
+id = "gpaw"
+display-name = "GPAW"
+version = "0.1.0"
+publisher = "frssp"
+description = "GPAW in EWALD: text outputs known by their banner, mode, XC and k-points as run info, energies per step, convergence and finish checks, run folders in the Workflows side bar"
+requires-ewald = ">=0.2"
+plugin-api = 1

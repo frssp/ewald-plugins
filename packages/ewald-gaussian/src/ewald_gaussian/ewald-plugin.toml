@@ -1,0 +1,7 @@
+id = "gaussian"
+display-name = "Gaussian"
+version = "0.1.0"
+publisher = "frssp"
+description = "Gaussian in EWALD: route section as run info (opt, freq, MD), SCF energies and forces per optimization step, termination, convergence and imaginary-frequency checks, run folders in the Workflows side bar"
+requires-ewald = ">=0.2"
+plugin-api = 1

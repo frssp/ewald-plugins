@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ewald-cp2k"
+version = "0.1.0"
+description = "CP2K in EWALD: run parameters from the input (RUN_TYPE, ENSEMBLE, TIMESTEP, TEMPERATURE), the .ener file joined to -pos-1.xyz frames, SCF and finish checks, run folders in the Workflows side bar"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["ewald>=0.2"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.entry-points."ewald.plugins"]
+cp2k = "ewald_cp2k"
+
+[project.entry-points."ewald.codes"]
+cp2k = "ewald_cp2k:cp2k"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ewald_cp2k = ["ewald-plugin.toml"]
