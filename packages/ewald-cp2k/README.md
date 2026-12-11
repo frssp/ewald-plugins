@@ -33,4 +33,5 @@ load_table("md/h2o-1.ener")
   atom count and state (finished on `PROGRAM ENDED AT`, failed on `[ABORT]`).
 
 Tests use small synthetic CP2K files: `pip install -e packages/ewald-cp2k && pytest packages/ewald-cp2k/tests`.
-A check against real CP2K outputs is still open.
+`load_table`, the `.ener` join and turning the code off in Preferences › Codes need EWALD from
+2026-12-11 (main) or later. A check against real CP2K outputs is still open.

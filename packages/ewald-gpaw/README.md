@@ -26,4 +26,5 @@ load_table("relax/relax.txt")  # Step, Free Energy, Energy (extrapolated), Max F
   its energy, energy per atom and state (finished when the timing table's `Total:` is there).
 
 Tests use small synthetic GPAW outputs: `pip install -e packages/ewald-gpaw && pytest packages/ewald-gpaw/tests`.
-A check against real GPAW outputs is still open.
+`load_table`, the `.ener` join and turning the code off in Preferences › Codes need EWALD from
+2026-12-11 (main) or later. A check against real GPAW outputs is still open.

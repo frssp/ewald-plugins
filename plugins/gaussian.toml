@@ -1,0 +1,10 @@
+id = "gaussian"
+name = "Gaussian"
+summary = "Gaussian as a simulation code: route section as run info, SCF energies and forces per optimization step, termination, convergence and imaginary-frequency checks, run folders in the Workflows side bar"
+kinds = ["simulation_code"]
+source = "pip:git+https://github.com/frssp/ewald-plugins@4a0af41e249e30a6e0e299239323bba492661c91#subdirectory=packages/ewald-gaussian"
+version = "0.1.0"
+requires_ewald = ">=0.2"
+author = "frssp"
+homepage = "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-gaussian"
+description = "Adds Gaussian to Preferences > Codes next to VASP and LAMMPS. Inputs (.gjf, .com) and checkpoints are known by name, outputs (.log, .out) by their banner; run_info reads the route section (method, basis, opt, freq, IRC, ADMP/BOMD); check_run reports Error termination, jobs without Normal termination, optimizations that did not converge and imaginary frequencies; load_table(\"opt.log\") gives the SCF energy and force criteria of every optimization step. ASE reads the structures. Nothing else to install."

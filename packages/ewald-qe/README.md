@@ -30,4 +30,5 @@ load_table("md/md.out") # Step, Energy (eV), Total Energy (eV), Temperature (K),
 - Preferences › Codes lists Quantum ESPRESSO and can switch it off.
 
 Tests use small synthetic pw.x files: `pip install -e packages/ewald-qe && pytest packages/ewald-qe/tests`.
-A check against real pw.x outputs is still open.
+`load_table`, the `.ener` join and turning the code off in Preferences › Codes need EWALD from
+2026-12-11 (main) or later. A check against real pw.x outputs is still open.

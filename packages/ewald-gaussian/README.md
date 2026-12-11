@@ -27,4 +27,5 @@ load_table("opt/water.log")  # Step, Energy (eV), Max Force, RMS Force (Hartree/
   energy (eV), atom count, number of imaginary frequencies and state (failed on Error termination).
 
 Tests use small synthetic Gaussian files: `pip install -e packages/ewald-gaussian && pytest packages/ewald-gaussian/tests`.
-A check against real Gaussian outputs is still open.
+`load_table`, the `.ener` join and turning the code off in Preferences › Codes need EWALD from
+2026-12-11 (main) or later. A check against real Gaussian outputs is still open.
