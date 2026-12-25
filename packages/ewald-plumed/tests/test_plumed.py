@@ -276,3 +276,18 @@ def test_read_plumed_output_stays_in_the_folders_the_ai_may_read(tmp_path):
     assert not ts.call("read_plumed_output", {"path": str(tmp_path / "COLVAR")}).is_error
     r = ts.call("read_plumed_output", {"path": str(DATA / "HILLS_2d")})
     assert r.is_error and "outside the folders the AI may read" in r.content
+
+
+def test_steps_declare_what_they_write(tmp_path):
+    """FreeEnergySurface and LoadColvar write only what their ``outputs`` declare (ewald.outputs,
+    read by search_api and the reference; older ewald has no such module)."""
+    outputs = pytest.importorskip("ewald.outputs")
+    f = tmp_path / "COLVAR"
+    f.write_text("#! FIELDS time d\n" + "\n".join(f" {0.5 * i} {i * 10.0}" for i in range(5)) + "\n")
+    frames = [DataCollection(np.zeros((1, 3)), np.array(["C"]))] * 3
+    for step in (FreeEnergySurface(str(DATA / "HILLS_2d"), bins=10), LoadColvar(str(f))):
+        Pipeline(StaticSource(frames), [step]).compute(0)
+        out = step.last_output
+        wrote = [("attribute", n) for n in out["attributes"]] + [("table", n) for n in out["tables"]]
+        assert wrote and all(outputs.covers(step, k, n) for k, n in wrote), wrote
+    assert {o.name for o in outputs.declared(Plumed)} >= {"Plumed.<label>", "Plumed.bias", "plumed"}

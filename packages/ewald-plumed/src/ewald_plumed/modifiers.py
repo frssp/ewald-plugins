@@ -58,6 +58,15 @@ class Plumed(_TrajectoryModifier):
 
     multiline_parameters = ("input",)
     category = "Collective variables (PLUMED)"
+    # what the step writes (ewald.outputs; read by search_api and the reference, plain tuples so
+    # an ewald from before declared outputs loads it too)
+    outputs = (
+        ("attribute", "Plumed.<label>", "each value of the input's labels for this frame (nm, rad, kJ/mol), "
+                                        "e.g. Plumed.d, Plumed.d.x, Plumed.metad.bias"),
+        ("attribute", "Plumed.bias", "total bias (kJ/mol)"),
+        {"kind": "table", "name": "plumed", "doc": "one row per frame", "columns": ("Frame", "<label>")},
+        ("property", "Plumed <label>", "a label with one value per atom (e.g. COORDINATIONNUMBER)"),
+    )
 
     def __init__(self, input: str = TEMPLATE, start: int = 0, stop: int | None = None, step: int = 1,
                  time_per_frame: float = 1.0, temperature: float = 0.0, by_identifier: bool = True,
@@ -135,6 +144,10 @@ class LoadColvar(Modifier):
     """
 
     category = "Collective variables (PLUMED)"
+    outputs = (
+        ("attribute", "Colvar.<field>", "the field's value at this frame's row (NaN when missing)"),
+        ("table", "colvar", "the whole file, one column per field"),
+    )
     # the output depends only on the settings, the frame and the file named, so the pipeline may
     # reuse it where its cache keys stamp that file (ewald 0.2.1 on): a changed COLVAR is read again
     cacheable = _CACHE_FILES
@@ -199,6 +212,12 @@ class FreeEnergySurface(Modifier):
     """
 
     category = "Collective variables (PLUMED)"
+    outputs = (
+        {"kind": "table", "name": "fes", "doc": "free energy on the CV grid, minimum at 0",
+         "columns": ("<cv>", ("Free Energy", "kJ/mol"))},
+        ("attribute", "{step}.hills", "hills summed"),
+        {"kind": "attribute", "name": "{step}.max", "doc": "highest free energy on the grid", "unit": "kJ/mol"},
+    )
     cacheable = _CACHE_FILES   # settings, frame and the HILLS file named, as LoadColvar
 
     def __init__(self, hills: str = "HILLS", bins: int = 100, ranges=None, use_plumed: bool = False,

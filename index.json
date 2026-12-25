@@ -170,8 +170,8 @@
     "modifier",
     "tool"
    ],
-   "source": "pip:git+https://github.com/frssp/ewald-plugins@c6ba2d72353a01335c7ffdf1e5b1427e2c75a9a9#subdirectory=packages/ewald-plumed",
-   "version": "0.1.4",
+   "source": "pip:git+https://github.com/frssp/ewald-plugins@a5cb336a67942a0b6dbd0ac4f4cced69def71eb3#subdirectory=packages/ewald-plumed",
+   "version": "0.1.5",
    "requires_ewald": ">=0.1",
    "author": "frssp",
    "homepage": "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-plumed",
