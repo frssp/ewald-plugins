@@ -1,7 +1,0 @@
-id = "cavitas"
-display-name = "Cavities (cavitas)"
-version = "0.1.0"
-publisher = "frssp"
-description = "Cavities of porous frameworks (MOFs, zeolites) from cavitas's cavity engine: a Cavities step with per-cavity and window tables, and see-through spheres at each cavity's widest point"
-requires-ewald = ">=0.2"
-plugin-api = 1
