@@ -25,6 +25,7 @@ release is and checks that it loads.
 | [ewald-gpaw](packages/ewald-gpaw) | `gpaw` | GPAW as a simulation code: mode, XC and k-points from the text output, energies and forces per step, convergence and finish checks, run folders |
 | [ewald-gaussian](packages/ewald-gaussian) | `gaussian` | Gaussian as a simulation code: the route section as run info, SCF energies per optimization step, termination, convergence and imaginary-frequency checks, run folders |
 | [ewald-alchemi](packages/ewald-alchemi) | `alchemi` | `load("run.zarr", systems=S, system=k)`: NVIDIA ALCHEMI Toolkit (nvalchemi) Zarr trajectories and datasets, with zarr only (no torch) |
+| [ewald-cavitas](packages/ewald-cavitas) | `cavitas` | `Cavities` step: cavities of porous frameworks (pockets, channels, windows, void fraction) from [cavitas](https://github.com/deng-group/cavitas)'s cavity engine, and the `Cavity spheres` display |
 
 A release points the entry's `source` at a commit (or a tag `ewald-<name>-vX.Y.Z`) with
 `#subdirectory=packages/ewald-<name>`, and bumps `version` in the entry, `pyproject.toml` and
@@ -32,7 +33,7 @@ A release points the entry's `source` at a commit (or a tag `ewald-<name>-vX.Y.Z
 
 Moved into EWALD's core: OPTIMADE (`packages/ewald-optimade` 0.2 only re-exports `ewald.optimade`)
 and the `.npz` trajectory reader example (EWALD reads `.npz` built in), both on 2026-10-28. Their tests run against an installed EWALD:
-`pip install -e packages/ewald-phonopy && pytest packages/ewald-phonopy/tests` (likewise ewald-alchemi).
+`pip install -e packages/ewald-phonopy && pytest packages/ewald-phonopy/tests` (likewise ewald-alchemi and ewald-cavitas).
 
 ## Adding a plugin
 

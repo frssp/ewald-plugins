@@ -1,0 +1,10 @@
+id = "cavitas"
+name = "Cavities (cavitas)"
+summary = "Cavities of porous frameworks (MOFs, zeolites): a Cavities step with per-cavity tables and see-through spheres, from cavitas's cavity engine"
+kinds = ["modifier", "visual"]
+source = "pip:git+https://github.com/frssp/ewald-plugins@2ef56886ff49807e13a7089048899c6bd3e74c75#subdirectory=packages/ewald-cavitas"
+version = "0.1.0"
+requires_ewald = ">=0.2"
+author = "frssp"
+homepage = "https://github.com/frssp/ewald-plugins/tree/main/packages/ewald-cavitas"
+description = "Cavities(probe=1.26) maps the empty space of a periodic framework from van der Waals contact spheres and cuts it into cavities a guest of that radius fits in, with cavitas's cavity engine (deng-group/cavitas, Apache-2.0, installed as a dependency): table cavities (label by symmetry, pocket or channel, volume, widest clearance and point), table cavity-windows, and Cavities.count, .void_fraction, .largest_clearance attributes. The Cavity spheres display draws the largest sphere that fits in each cavity. exclude_selected leaves guest molecules out. Needs Python 3.11 or newer."
